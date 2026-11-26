@@ -125,9 +125,12 @@
   const svg = $('voucher');
   const NAME_SIZE = 50, NAME_WIDTH = 470;
 
-  // Default validity: one year from today.
-  const d = new Date(); d.setFullYear(d.getFullYear() + 1);
-  validIn.value = d.toISOString().slice(0, 10);
+  // Default validity: six months from today (31 Aug → 28 Feb, not 3 Mar).
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth() + 6, 1);
+  d.setDate(Math.min(now.getDate(), new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+  const pad = n => String(n).padStart(2, '0');
+  validIn.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
   const czDate = iso => { const [y, m, dd] = iso.split('-').map(Number); return `${dd}. ${m}. ${y}`; };
 
