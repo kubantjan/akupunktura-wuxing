@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dárkový poukaz – Akupunktura Wu Xing</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2c4f41">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/cormorant-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/sourcesans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    body { padding: 2rem 0 4rem; }
+    .tool { max-width: 56rem; }
+    .tool h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: .25em; }
+    .tool > p { color: var(--ink-soft); }
+
+    .form { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin: 1.5rem 0; }
+    .form label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+    .form label.full { grid-column: 1 / -1; }
+    .form small { font-weight: 400; color: var(--ink-soft); }
+    .form input {
+      font: inherit; font-weight: 400; padding: .7rem .9rem; border: 1px solid var(--line);
+      border-radius: 10px; background: var(--card); color: var(--ink); width: 100%;
+    }
+    .form input:focus { outline: 2px solid var(--jade); outline-offset: 1px; }
+    @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 0 0 1.5rem; }
+    .actions button { font: inherit; cursor: pointer; }
+    .actions button[disabled] { opacity: .6; cursor: wait; }
+    .actions .hint { color: var(--ink-soft); font-size: .92rem; }
+
+    #voucher { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 10px 40px rgba(38, 38, 31, .12); }
+  </style>
+</head>
+<body>
+<main class="wrap tool">
+  <span class="eyebrow">Akupunktura Wu Xing</span>
+  <h1>Dárkový poukaz</h1>
+  <p>Napište, pro koho poukaz je, a klikněte na <strong>Stáhnout PDF</strong>. Poukaz se uloží do počítače nebo telefonu a můžete ho poslat e-mailem nebo vytisknout.</p>
+
+  <div class="form">
+    <label class="full">Pro koho
+      <input id="name" type="text" autocomplete="off" placeholder="např. Jana Nováková" maxlength="60">
+    </label>
+    <label>Od koho <small>(nepovinné)</small>
+      <input id="from" type="text" autocomplete="off" placeholder="např. Petr" maxlength="60">
+    </label>
+    <label>Platnost do
+      <input id="valid" type="date">
+    </label>
+  </div>
+
+  <div class="actions">
+    <button id="download" class="btn btn-primary" type="button">Stáhnout PDF</button>
+    <span class="hint" id="hint" role="status"></span>
+  </div>
+
+  <!-- The voucher: A5 landscape at 4 px per mm. Plain SVG so the PDF looks exactly like the preview. -->
+  <svg id="voucher" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 592" width="840" height="592" role="img" aria-label="Náhled poukazu">
+    <style>
+      .serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+      .sans { font-family: "Source Sans 3", "Segoe UI", sans-serif; font-weight: 400; }
+      .bold { font-weight: 600; }
+      .ital { font-style: italic; }
+    </style>
+    <defs>
+      <radialGradient id="glow" cx="840" cy="0" r="560" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e1ebe3"/>
+        <stop offset="1" stop-color="#e1ebe3" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <rect width="840" height="592" fill="#f7f3ec"/>
+    <rect width="840" height="592" fill="url(#glow)"/>
+    <rect x="18" y="18" width="804" height="482" rx="4" fill="none" stroke="#ddd4c5"/>
+
+    <!-- Five elements -->
+    <g transform="translate(492 100) scale(.85)">
+      <circle cx="200" cy="200" r="176" fill="none" stroke="#ddd4c5"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#3e6a58" stroke-width="1.5" opacity=".5"/>
+      <path d="M200 50 L288.2 321.4 L57.3 153.6 L342.7 153.6 L111.8 321.4 Z" fill="none" stroke="#2c4f41" opacity=".22"/>
+      <circle cx="200" cy="50" r="30" fill="#c2553d"/>
+      <circle cx="342.7" cy="153.6" r="30" fill="#c9a14a"/>
+      <circle cx="288.2" cy="321.4" r="30" fill="#cfccc2"/>
+      <circle cx="111.8" cy="321.4" r="30" fill="#3d5a78"/>
+      <circle cx="57.3" cy="153.6" r="30" fill="#5e8a5a"/>
+    </g>
+
+    <!-- Brand -->
+    <g transform="translate(56 46) scale(1.1)">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#3e6a58" stroke-width="1.5"/>
+      <circle cx="20" cy="9" r="3.4" fill="#c2553d"/><circle cx="30.46" cy="16.6" r="3.4" fill="#c9a14a"/>
+      <circle cx="26.47" cy="28.9" r="3.4" fill="#aaa79c"/><circle cx="13.53" cy="28.9" r="3.4" fill="#3d5a78"/>
+      <circle cx="9.54" cy="16.6" r="3.4" fill="#5e8a5a"/>
+    </g>
+    <text class="serif" x="114" y="72" font-size="28" fill="#26261f">Wu Xing</text>
+    <text class="sans" x="114" y="90" font-size="11" letter-spacing="1.6" fill="#5a584f">AKUPUNKTURA · ČESKÁ LÍPA</text>
+
+    <text class="sans bold" x="56" y="168" font-size="14" letter-spacing="3" fill="#b04a32">DÁRKOVÝ POUKAZ</text>
+    <text class="serif" x="56" y="214" font-size="42" fill="#26261f">Úvodní vyšetření</text>
+    <text class="serif" x="56" y="258" font-size="42" fill="#26261f">a ošetření akupunkturou</text>
+
+    <text class="sans" x="56" y="314" font-size="15" letter-spacing=".6" fill="#5a584f">pro</text>
+    <text id="v-name" class="serif" x="56" y="366" font-size="50" fill="#2c4f41"></text>
+    <line x1="56" y1="382" x2="526" y2="382" stroke="#3e6a58"/>
+    <text id="v-from" class="sans ital" x="56" y="408" font-size="16" fill="#5a584f"></text>
+    <text class="sans" x="56" y="452" font-size="15" fill="#26261f">Platnost do <tspan id="v-valid" class="bold"></tspan> · objednání předem</text>
+
+    <!-- Footer -->
+    <rect y="518" width="840" height="74" fill="#2c4f41"/>
+    <text class="serif" x="56" y="562" font-size="21" fill="#fff">MUDr. Terezie Kubantová</text>
+    <text class="sans" x="784" y="549" font-size="14" fill="#fff" text-anchor="end"><tspan class="bold">722 939 316</tspan> · kubantova@seznam.cz</text>
+    <text class="sans" x="784" y="569" font-size="14" fill="#fff" text-anchor="end">Mariánská 540/25, Česká Lípa · wuxing.cz</text>
+  </svg>
+</main>
+
+<script src="/assets/vendor/jspdf.umd.min.js" defer></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const nameIn = $('name'), fromIn = $('from'), validIn = $('valid');
+  const svg = $('voucher');
+  const NAME_SIZE = 50, NAME_WIDTH = 470;
+
+  // Default validity: one year from today.
+  const d = new Date(); d.setFullYear(d.getFullYear() + 1);
+  validIn.value = d.toISOString().slice(0, 10);
+
+  const czDate = iso => { const [y, m, dd] = iso.split('-').map(Number); return `${dd}. ${m}. ${y}`; };
+
+  function render() {
+    const name = $('v-name');
+    name.textContent = nameIn.value.trim();
+    let size = NAME_SIZE;
+    name.setAttribute('font-size', size);
+    while (size > 20 && name.getComputedTextLength() > NAME_WIDTH) name.setAttribute('font-size', --size);
+    const from = fromIn.value.trim();
+    $('v-from').textContent = from ? `s láskou věnuje ${from}` : '';
+    $('v-valid').textContent = validIn.value ? czDate(validIn.value) : '';
+  }
+
+  [nameIn, fromIn, validIn].forEach(i => i.addEventListener('input', render));
+  document.fonts.ready.then(render);
+  render();
+
+  // The exported SVG is drawn as an image, which can't see the page's fonts — embed them.
+  const FONTS = [
+    ['Cormorant Garamond', 'normal', '600', 'cormorant-latin'],
+    ['Cormorant Garamond', 'normal', '600', 'cormorant-latin-ext'],
+    ['Source Sans 3', 'normal', '400 600', 'sourcesans-latin'],
+    ['Source Sans 3', 'normal', '400 600', 'sourcesans-latin-ext'],
+    ['Source Sans 3', 'italic', '400', 'sourcesans-italic-latin'],
+    ['Source Sans 3', 'italic', '400', 'sourcesans-italic-latin-ext'],
+  ];
+  const toDataUrl = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
+  let fontCss;
+  async function embeddedFonts() {
+    if (!fontCss) {
+      const rules = await Promise.all(FONTS.map(async ([family, style, weight, file]) => {
+        const url = await toDataUrl(await (await fetch(`/assets/fonts/${file}.woff2`)).blob());
+        return `@font-face{font-family:"${family}";font-style:${style};font-weight:${weight};src:url(${url}) format("woff2");}`;
+      }));
+      fontCss = rules.join('');
+    }
+    return fontCss;
+  }
+
+  async function toCanvas(scale) {
+    const clone = svg.cloneNode(true);
+    clone.querySelector('style').textContent = (await embeddedFonts()) + clone.querySelector('style').textContent;
+    const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    const img = new Image();
+    await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = src; });
+    await new Promise(r => setTimeout(r, 100)); // let the embedded fonts settle before drawing
+    const canvas = document.createElement('canvas');
+    canvas.width = 840 * scale; canvas.height = 592 * scale;
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+
+  const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  $('download').addEventListener('click', async () => {
+    const name = nameIn.value.trim();
+    if (!name) { $('hint').textContent = 'Nejdřív napište, pro koho poukaz je.'; nameIn.focus(); return; }
+    const btn = $('download');
+    btn.disabled = true; $('hint').textContent = 'Připravuji PDF…';
+    try {
+      const canvas = await toCanvas(3.5);
+      const pdf = new jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
+      pdf.setProperties({ title: `Dárkový poukaz – ${name}`, author: 'Akupunktura Wu Xing' });
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 148);
+      pdf.save(`poukaz-akupunktura-${slug(name) || 'wuxing'}.pdf`);
+      $('hint').textContent = 'Hotovo – PDF je ve stažených souborech.';
+    } catch (e) {
+      console.error(e);
+      $('hint').textContent = 'Nepodařilo se vytvořit PDF. Zkuste to prosím znovu.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

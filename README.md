@@ -13,6 +13,7 @@ the root of `main`, on the custom domain `wuxing.cz` (see `CNAME`).
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon*`, `apple-touch-icon.png` | Pages plumbing; `robots.txt` explicitly welcomes all crawlers incl. AI bots |
 | `llms.txt` | Plain-text summary of the practice for AI assistants — **keep in sync with `index.html`** (prices, address, contact) |
 | `assets/og-image.png` | Link-preview image (Facebook, WhatsApp…) — generated, see below |
+| `poukaz/` | Gift voucher generator at **wuxing.cz/poukaz/** — type the recipient's name, download an A5 PDF. Not linked from the site, `noindex`. The voucher is an inline SVG; the PDF is made in the browser with `assets/vendor/jspdf.umd.min.js` (jsPDF 2.5.2, MIT) |
 | `old-site-redirect/` | Files to upload over FTP to the old **wuxing.wz.cz** (replaces its pages with instant redirects to wuxing.cz) |
 | `tools/` | `og-image.html` + `render.cjs` to regenerate the OG image, PNG favicons and screenshots |
 
